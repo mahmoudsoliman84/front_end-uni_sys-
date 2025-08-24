@@ -1,0 +1,16 @@
+<h2>{{ isEdit ? 'Edit' : 'New' }} Professor</h2>
+
+<form (ngSubmit)="save()">
+  <div>
+    <label>Name</label>
+    <input [(ngModel)]="model.professorName" name="professorName" required />
+  </div>
+  <div>
+    <label>Faculty ID</label>
+    <input type="number" [(ngModel)]="model.facultyId" name="facultyId" />
+  </div>
+  <button type="submit">Save</button>
+  <a routerLink="/professors">Cancel</a>
+</form>
+
+

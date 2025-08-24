@@ -1,0 +1,140 @@
+<div class="container-fluid">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <!-- Header -->
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h2 class="mb-0 text-primary">
+                <i class="fas fa-user-graduate me-2"></i>
+                {{ isEditMode ? 'Edit' : 'Create' }} Enrollment
+              </h2>
+              <p class="text-muted mb-0">
+                {{ isEditMode ? 'Update enrollment information' : 'Enroll a student in a course' }}
+              </p>
+            </div>
+            <a routerLink="/enrollments" class="btn btn-outline-secondary">
+              <i class="fas fa-arrow-left me-2"></i>
+              Back to Enrollments
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Card -->
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <form [formGroup]="enrollmentForm" (ngSubmit)="onSubmit()">
+            <!-- Student Selection -->
+            <div class="mb-3">
+              <label for="studentId" class="form-label">
+                <i class="fas fa-user me-1"></i>
+                Student <span class="text-danger">*</span>
+              </label>
+              <select 
+                id="studentId" 
+                class="form-select" 
+                formControlName="studentId"
+                [class.is-invalid]="enrollmentForm.get('studentId')?.invalid && enrollmentForm.get('studentId')?.touched"
+              >
+                <option value="">Select a student</option>
+                <option *ngFor="let student of students" [value]="student.studentId">
+                  {{ student.studentName }} (ID: {{ student.studentId }})
+                </option>
+              </select>
+              <div class="invalid-feedback" *ngIf="enrollmentForm.get('studentId')?.invalid && enrollmentForm.get('studentId')?.touched">
+                Please select a student.
+              </div>
+            </div>
+
+            <!-- Course Selection -->
+            <div class="mb-3">
+              <label for="courseId" class="form-label">
+                <i class="fas fa-book me-1"></i>
+                Course <span class="text-danger">*</span>
+              </label>
+              <select 
+                id="courseId" 
+                class="form-select" 
+                formControlName="courseId"
+                [class.is-invalid]="enrollmentForm.get('courseId')?.invalid && enrollmentForm.get('courseId')?.touched"
+              >
+                <option value="">Select a course</option>
+                <option *ngFor="let course of courses" [value]="course.courseId">
+                  {{ course.courseName }} (Level: {{ course.level }})
+                </option>
+              </select>
+              <div class="invalid-feedback" *ngIf="enrollmentForm.get('courseId')?.invalid && enrollmentForm.get('courseId')?.touched">
+                Please select a course.
+              </div>
+            </div>
+
+            <!-- Enrollment Date -->
+            <div class="mb-3">
+              <label for="enrollmentDate" class="form-label">
+                <i class="fas fa-calendar me-1"></i>
+                Enrollment Date <span class="text-danger">*</span>
+              </label>
+              <input 
+                type="date" 
+                id="enrollmentDate" 
+                class="form-control" 
+                formControlName="enrollmentDate"
+                [class.is-invalid]="enrollmentForm.get('enrollmentDate')?.invalid && enrollmentForm.get('enrollmentDate')?.touched"
+              />
+              <div class="invalid-feedback" *ngIf="enrollmentForm.get('enrollmentDate')?.invalid && enrollmentForm.get('enrollmentDate')?.touched">
+                Please select an enrollment date.
+              </div>
+            </div>
+
+            <!-- Status -->
+            <div class="mb-4">
+              <label for="status" class="form-label">
+                <i class="fas fa-info-circle me-1"></i>
+                Status <span class="text-danger">*</span>
+              </label>
+              <select 
+                id="status" 
+                class="form-select" 
+                formControlName="status"
+                [class.is-invalid]="enrollmentForm.get('status')?.invalid && enrollmentForm.get('status')?.touched"
+              >
+                <option value="Active">Active</option>
+                <option value="Completed">Completed</option>
+                <option value="Dropped">Dropped</option>
+                <option value="Suspended">Suspended</option>
+              </select>
+              <div class="invalid-feedback" *ngIf="enrollmentForm.get('status')?.invalid && enrollmentForm.get('status')?.touched">
+                Please select a status.
+              </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="d-flex gap-2 justify-content-end">
+              <button type="button" class="btn btn-outline-secondary" (click)="onCancel()">
+                <i class="fas fa-times me-2"></i>
+                Cancel
+              </button>
+              <button 
+                type="submit" 
+                class="btn btn-primary" 
+                [disabled]="enrollmentForm.invalid || loading"
+              >
+                <i class="fas fa-save me-2"></i>
+                {{ isEditMode ? 'Update' : 'Create' }} Enrollment
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Loading Spinner -->
+<div class="position-fixed top-50 start-50 translate-middle" *ngIf="loading">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</div>

@@ -1,0 +1,137 @@
+<div class="container-fluid">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <!-- Header -->
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h2 class="mb-0 text-primary">
+                <i class="fas fa-star me-2"></i>
+                {{ isEditMode ? 'Edit' : 'Create' }} Grade
+              </h2>
+              <p class="text-muted mb-0">
+                {{ isEditMode ? 'Update grade information' : 'Assign a grade to a student enrollment' }}
+              </p>
+            </div>
+            <a routerLink="/grades" class="btn btn-outline-secondary">
+              <i class="fas fa-arrow-left me-2"></i>
+              Back to Grades
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Card -->
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <form [formGroup]="gradeForm" (ngSubmit)="onSubmit()">
+            <!-- Enrollment Selection -->
+            <div class="mb-3">
+              <label for="enrollmentId" class="form-label">
+                <i class="fas fa-user-graduate me-1"></i>
+                Student Enrollment <span class="text-danger">*</span>
+              </label>
+              <select 
+                id="enrollmentId" 
+                class="form-select" 
+                formControlName="enrollmentId"
+                [class.is-invalid]="gradeForm.get('enrollmentId')?.invalid && gradeForm.get('enrollmentId')?.touched"
+              >
+                <option value="">Select a student enrollment</option>
+                <option *ngFor="let enrollment of enrollments" [value]="enrollment.enrollmentId">
+                  {{ getStudentName(enrollment.enrollmentId) }} - {{ getCourseName(enrollment.enrollmentId) }}
+                </option>
+              </select>
+              <div class="invalid-feedback" *ngIf="gradeForm.get('enrollmentId')?.invalid && gradeForm.get('enrollmentId')?.touched">
+                Please select a student enrollment.
+              </div>
+            </div>
+
+            <!-- Grade -->
+            <div class="mb-3">
+              <label for="grade" class="form-label">
+                <i class="fas fa-star me-1"></i>
+                Grade <span class="text-danger">*</span>
+              </label>
+              <input 
+                type="number" 
+                id="grade" 
+                class="form-control" 
+                formControlName="grade"
+                min="0" 
+                max="100" 
+                step="0.1"
+                placeholder="Enter grade (0-100)"
+                [class.is-invalid]="gradeForm.get('grade')?.invalid && gradeForm.get('grade')?.touched"
+              />
+              <div class="invalid-feedback" *ngIf="gradeForm.get('grade')?.invalid && gradeForm.get('grade')?.touched">
+                <div *ngIf="gradeForm.get('grade')?.errors?.['required']">Grade is required.</div>
+                <div *ngIf="gradeForm.get('grade')?.errors?.['min']">Grade must be at least 0.</div>
+                <div *ngIf="gradeForm.get('grade')?.errors?.['max']">Grade cannot exceed 100.</div>
+              </div>
+              <div class="form-text">Enter a grade between 0 and 100</div>
+            </div>
+
+            <!-- Grade Date -->
+            <div class="mb-3">
+              <label for="gradeDate" class="form-label">
+                <i class="fas fa-calendar me-1"></i>
+                Grade Date <span class="text-danger">*</span>
+              </label>
+              <input 
+                type="date" 
+                id="gradeDate" 
+                class="form-control" 
+                formControlName="gradeDate"
+                [class.is-invalid]="gradeForm.get('gradeDate')?.invalid && gradeForm.get('gradeDate')?.touched"
+              />
+              <div class="invalid-feedback" *ngIf="gradeForm.get('gradeDate')?.invalid && gradeForm.get('gradeDate')?.touched">
+                Please select a grade date.
+              </div>
+            </div>
+
+            <!-- Comments -->
+            <div class="mb-4">
+              <label for="comments" class="form-label">
+                <i class="fas fa-comment me-1"></i>
+                Comments
+              </label>
+              <textarea 
+                id="comments" 
+                class="form-control" 
+                formControlName="comments"
+                rows="3"
+                placeholder="Optional comments about the grade..."
+              ></textarea>
+              <div class="form-text">Optional comments or feedback about the grade</div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="d-flex gap-2 justify-content-end">
+              <button type="button" class="btn btn-outline-secondary" (click)="onCancel()">
+                <i class="fas fa-times me-2"></i>
+                Cancel
+              </button>
+              <button 
+                type="submit" 
+                class="btn btn-primary" 
+                [disabled]="gradeForm.invalid || loading"
+              >
+                <i class="fas fa-save me-2"></i>
+                {{ isEditMode ? 'Update' : 'Create' }} Grade
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Loading Spinner -->
+<div class="position-fixed top-50 start-50 translate-middle" *ngIf="loading">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</div>

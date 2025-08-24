@@ -1,0 +1,20 @@
+<h2>{{ isEdit ? 'Edit' : 'New' }} Student</h2>
+
+<form (ngSubmit)="save()">
+  <div>
+    <label>Name</label>
+    <input [(ngModel)]="model.studentName" name="studentName" required />
+  </div>
+  <div>
+    <label>Level</label>
+    <input type="number" [(ngModel)]="model.level" name="level" min="1" required />
+  </div>
+  <div>
+    <label>Faculty ID</label>
+    <input type="number" [(ngModel)]="model.facultyId" name="facultyId" />
+  </div>
+  <button type="submit">Save</button>
+  <a routerLink="/students">Cancel</a>
+</form>
+
+
